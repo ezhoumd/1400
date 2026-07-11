@@ -1,15 +1,19 @@
+import { priorityTopics } from './priorityTopics'
+
 export type Formula={name:string;latex:string;condition?:string}
 export type Explanation={id:string;title:string;body:string[];math?:string[];kind?:'definition'|'theorem'|'example'|'tip'}
 export type TopicPractice={id:string;difficulty:'Core'|'Exam'|'Challenge';prompt:string;hint:string;answer:string;solution:string}
 export type TopicContent={
   id:string;title:string;unit:string;priority:1|2|3|4|5;shortSummary:string;prerequisites:string[];learningGoals:string[];keyFormulas:Formula[];
   recognitionGuide:{cue:string;move:string}[];coreExplanations:Explanation[];workedExamples:{title:string;prompt:string;steps:{title:string;text?:string;math?:string}[];answer:string}[];
-  commonMistakes:{title:string;body:string}[];practiceProblems:TopicPractice[];relatedOldExamProblems:{exam:string;problem:string;focus:string}[]
+  commonMistakes:{title:string;body:string}[];practiceProblems:TopicPractice[];relatedOldExamProblems:{exam:string;problem:string;focus:string}[];
+  intuition?:{lead:string;latex?:string;points:string[]};procedures?:{title:string;steps:string[]}[];checkpoints?:TopicPractice[];summary?:{mustKnow:string[];finalCheck:string}
 }
 
 export const taylorContent:TopicContent={
   id:'taylor',title:'Taylor Series and Big-O',unit:'Series & approximation',priority:5,
   shortSummary:'Replace a smooth function near a point by a polynomial, keep precise control of the discarded terms, and use the first nonzero coefficient to answer limit, derivative, and local-behavior questions.',
+  intuition:{lead:'A Taylor polynomial is a local fingerprint: it stores a function’s value, slope, curvature, and higher-order behavior at one point.',latex:'f(x)\\approx f(a)+f\'(a)(x-a)+\\frac{f\'\'(a)}{2}(x-a)^2+\\cdots',points:['Near the center, the first nonzero term usually decides the answer.','Big-O tells you exactly what scale of error you are discarding.','Final questions often hide Taylor series inside limits or derivative extraction.']},
   prerequisites:['Derivative rules through higher derivatives','Limits and algebraic simplification','Geometric series','Factorials and sigma notation'],
   learningGoals:['Build Taylor polynomials at an arbitrary center','Recall and adapt six standard Maclaurin series','Compose, multiply, and truncate series consistently','Evaluate indeterminate limits without repeated L’Hôpital steps','Read derivatives and local extrema from coefficients','Compare growth near zero and at infinity'],
   keyFormulas:[
@@ -59,7 +63,10 @@ export const taylorContent:TopicContent={
     {exam:'Spring 2025 · Final A',problem:'Problem 3(b)',focus:'Taylor limit with cancellation'},
     {exam:'Fall 2024 · Final A',problem:'Problem 6(a)',focus:'Coefficient extraction and high derivatives'},
     {exam:'Spring 2024 · Final B',problem:'Problem 2',focus:'Composition and local extrema'},
-  ]
+  ],
+  procedures:[{title:'Taylor limit procedure',steps:['Identify the expansion center and denominator order.','Expand each function until the first non-canceling numerator term appears.','Combine terms while carrying one valid Big-O remainder.','Cancel the dominant power and take the limit.']},{title:'Coefficient extraction procedure',steps:['Rewrite the function from known series.','Collect the requested power only.','Multiply its coefficient by the appropriate factorial.']}],
+  checkpoints:[{id:'cp-t1',difficulty:'Core',prompt:'\\text{What is the first nonzero term of }\\cos x-1?',hint:'Use the cosine series.',answer:'-\\frac{x^2}{2}',solution:'Cosine has only even powers: cos x−1=−x²/2+O(x⁴).'},{id:'cp-t2',difficulty:'Exam',prompt:'f(x)=4-2x^6+O(x^7).\\text{ Classify }x=0.',hint:'Check the parity and sign of the leading change.',answer:'\\text{strict local maximum}',solution:'The first nonconstant power is even and its coefficient is negative.'}],
+  summary:{mustKnow:['Six standard Maclaurin series','Coefficient equals derivative divided by factorial','Composition and products require degree bookkeeping','First nonzero term controls many limits and extrema'],finalCheck:'Can you explain why the denominator order tells you how far to expand—and recognize when cancellation forces one more term?'}
 }
 
 const outlines:TopicContent[]=[
@@ -76,4 +83,4 @@ const outlines:TopicContent[]=[
   {id:'strategy',title:'Exam Strategy',unit:'Exam readiness',priority:5,shortSummary:'Convert limited exam time into reliable points through coverage and verification.',prerequisites:['Course review'],learningGoals:['Budget time','Show partial-credit-ready work'],keyFormulas:[{name:'Point strategy',latex:'\\text{accuracy}\\times\\text{coverage}>\\text{perfection on one problem}'}],recognitionGuide:[{cue:'You are blocked for several minutes.',move:'Write the setup, mark the problem, and secure points elsewhere.'}],coreExplanations:[],workedExamples:[],commonMistakes:[{title:'Silent algebra',body:'Unsupported answers lose partial credit when a sign or arithmetic error occurs.'}],practiceProblems:[],relatedOldExamProblems:[]},
 ]
 
-export const topicContent:Record<string,TopicContent>=Object.fromEntries([taylorContent,...outlines].map(t=>[t.id,t]))
+export const topicContent:Record<string,TopicContent>=Object.fromEntries([taylorContent,...outlines,...priorityTopics].map(t=>[t.id,t]))

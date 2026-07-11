@@ -1,5 +1,5 @@
 export type Topic = { id: string; title: string; unit: string; description: string; formulas: string[]; focus: string[] }
-export type Problem = { id: string; topicId: string; difficulty: 'Core'|'Stretch'; prompt: string; answer: string; hint: string; solution: string }
+export type Problem = { id: string; topicId: string; difficulty: 'Core'|'Stretch'; prompt: string; answer: string; hint: string; solution: string; prose?: boolean }
 
 export const topics: Topic[] = [
   { id:'taylor', title:'Taylor Series and Big-O', unit:'Series & approximation', description:'Approximate functions near a center and control the size of the remainder.', formulas:['f(x)=\\sum_{n=0}^{\\infty}\\frac{f^{(n)}(a)}{n!}(x-a)^n','e^x=1+x+\\frac{x^2}{2!}+O(x^3)'], focus:['Taylor polynomials','Remainder estimates','Big-O algebra'] },
@@ -28,7 +28,7 @@ export const problems: Problem[] = [
   { id:'p9', topicId:'growth', difficulty:'Core', prompt:'Evaluate \\lim_{x\\to\\infty}\\frac{\\ln x}{\\sqrt{x}}.', answer:'0', hint:'L’Hôpital’s rule applies.', solution:'Differentiate numerator and denominator to obtain 2/√x, which tends to 0.' },
   { id:'p10', topicId:'geometry', difficulty:'Core', prompt:'Convert 225^\\circ to radians.', answer:'\\frac{5\\pi}{4}', hint:'Multiply degrees by π/180.', solution:'225π/180 simplifies to 5π/4.' },
   { id:'p11', topicId:'linear', difficulty:'Core', prompt:'Solve x+y=5 and x-y=1.', answer:'(x,y)=(3,2)', hint:'Add the equations.', solution:'Adding gives 2x=6, so x=3 and then y=2.' },
-  { id:'p12', topicId:'strategy', difficulty:'Core', prompt:'You have 20 minutes and two 10-point problems left. What is the best first move?', answer:'Scan both, secure accessible setup and partial credit, then return to the harder steps.', hint:'Maximize expected points, not time spent per problem.', solution:'A brief scan prevents spending all remaining time on one blocked path.' },
+  { id:'p12', topicId:'strategy', difficulty:'Core', prose:true, prompt:'You have 20 minutes and two 10-point problems left. What is the best first move?', answer:'Scan both, secure accessible setup and partial credit, then return to the harder steps.', hint:'Maximize expected points, not time spent per problem.', solution:'A brief scan prevents spending all remaining time on one blocked path.' },
 ]
 
 export const exams = [
