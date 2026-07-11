@@ -1,3 +1,5 @@
+import { additionalProblems } from './additionalProblems'
+
 export type PracticeSource='Penn-style'|'Final-inspired'|'Placement-style'|'Concept drill'
 export type BankChoice={id:string;latex:string}
 export type BankProblem={id:string;topic:string;subtopic:string;difficulty:1|2|3|4|5;sourceTag:PracticeSource;prompt:string;choices?:BankChoice[];correctAnswer:string;workedSolution:string;hint:string;commonMistake:string;estimatedMinutes:number}
@@ -129,6 +131,6 @@ const geometry:BankProblem[]=[
  ['\\sin^2\\theta+\\cos^2\\theta','1','Apply the Pythagorean identity.'],
 ].map((x,i)=>({id:`geometry-${i+1}`,topic:'geometry',subtopic:i===0?'Angle conversion':i===1?'Arc length':i===2?'Coordinate distance':i===3?'Circles':'Trigonometric identities',...meta(i),prompt:`\\text{Find }${x[0]}.`,correctAnswer:x[1],workedSolution:x[2],hint:'Choose the matching geometry or trigonometry formula.',commonMistake:'Using degrees where radians are required or treating a signed coordinate as a distance.'}))
 
-export const practiceBank:BankProblem[]=[...taylor,...sequences,...power,...integration,...de,...applications,...probability,...growth,...linear,...geometry]
+export const practiceBank:BankProblem[]=[...taylor,...sequences,...power,...integration,...de,...applications,...probability,...growth,...linear,...geometry,...additionalProblems]
 
 export const practiceCounts=practiceBank.reduce<Record<string,number>>((counts,p)=>{counts[p.topic]=(counts[p.topic]||0)+1;return counts},{})
