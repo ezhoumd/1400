@@ -2,7 +2,7 @@ import { additionalProblems } from './additionalProblems'
 
 export type PracticeSource='Penn-style'|'Final-inspired'|'Placement-style'|'Concept drill'
 export type BankChoice={id:string;latex:string}
-export type BankProblem={id:string;topic:string;subtopic:string;difficulty:1|2|3|4|5;sourceTag:PracticeSource;prompt:string;choices?:BankChoice[];correctAnswer:string;workedSolution:string;hint:string;commonMistake:string;estimatedMinutes:number}
+export type BankProblem={id:string;topic:string;subtopic:string;difficulty:1|2|3|4|5;sourceTag:PracticeSource;prompt:string;choices?:BankChoice[];correctAnswer:string;workedSolution:string;hint:string;commonMistake:string;estimatedMinutes:number;maxAttemptsBeforeReveal?:number;revealAnswerAfterIncorrect?:boolean;hintLevels?:string[];showSolutionOnCorrect?:boolean;answerRevealMode?:'threshold'|'manual'}
 
 const sources:PracticeSource[]=['Concept drill','Placement-style','Final-inspired','Penn-style']
 const meta=(i:number)=>({difficulty:((i%5)+1) as 1|2|3|4|5,sourceTag:sources[i%4],estimatedMinutes:2+(i%5)})
