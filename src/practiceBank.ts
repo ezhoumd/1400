@@ -6,7 +6,7 @@ export type BankProblem={id:string;topic:string;subtopic:string;difficulty:1|2|3
 
 const sources:PracticeSource[]=['Concept drill','Placement-style','Final-inspired','Penn-style']
 const meta=(i:number)=>({difficulty:((i%5)+1) as 1|2|3|4|5,sourceTag:sources[i%4],estimatedMinutes:2+(i%5)})
-const mc=(items:string[],correct:number):BankChoice[]=>items.map((latex,i)=>({id:String.fromCharCode(97+i),latex}))
+const mc=(items:string[]):BankChoice[]=>items.map((latex,i)=>({id:String.fromCharCode(97+i),latex}))
 
 const taylor:BankProblem[]=[
  ...[
@@ -45,7 +45,7 @@ const sequences:BankProblem[]=[
  ].map((x,i)=>({id:`seq-term-${i+1}`,topic:'sequences',subtopic:'Sequence limits',...meta(i),prompt:`\\lim_{n\\to\\infty}${x[0]}`,correctAnswer:x[1],workedSolution:`Compare dominant behavior or use the standard limit. The expression approaches $${x[1]}$.`,hint:'Simplify using dominant terms or a standard benchmark limit.',commonMistake:'Confusing a sequence limit with convergence of a corresponding series.'})),
  ...[
   [1,'diverges'],[2,'converges'],[3,'converges'],[0.5,'diverges'],[1.2,'converges'],
- ].map((x,i)=>({id:`seq-p-${i+1}`,topic:'sequences',subtopic:'p-series',...meta(i+1),prompt:`\\sum_{n=1}^{\\infty}\\frac1{n^{${x[0]}}}\\text{ converges or diverges?}`,choices:mc(['\\text{converges}','\\text{diverges}'],x[1]==='converges'?0:1),correctAnswer:`\\text{${x[1]}}`,workedSolution:`This is a p-series with $p=${x[0]}$. A p-series converges exactly when $p>1$, so it ${x[1]}.`,hint:'Apply the p-series criterion p>1.',commonMistake:'Reversing the p-series inequality.'})),
+ ].map((x,i)=>({id:`seq-p-${i+1}`,topic:'sequences',subtopic:'p-series',...meta(i+1),prompt:`\\sum_{n=1}^{\\infty}\\frac1{n^{${x[0]}}}\\text{ converges or diverges?}`,choices:mc(['\\text{converges}','\\text{diverges}']),correctAnswer:`\\text{${x[1]}}`,workedSolution:`This is a p-series with $p=${x[0]}$. A p-series converges exactly when $p>1$, so it ${x[1]}.`,hint:'Apply the p-series criterion p>1.',commonMistake:'Reversing the p-series inequality.'})),
  ...[
   ['\\frac{n+1}{n^3+2}','\\frac1{n^2}','converges'],['\\frac{2n^2}{n^3+1}','\\frac1n','diverges'],['\\frac1{n^2+5}','\\frac1{n^2}','converges'],['\\frac{n^3}{n^4+7}','\\frac1n','diverges'],['\\frac{\\sqrt n}{n^2+1}','\\frac1{n^{3/2}}','converges'],
  ].map((x,i)=>({id:`seq-comp-${i+1}`,topic:'sequences',subtopic:'Limit comparison',...meta(i+2),prompt:`\\sum_{n=1}^{\\infty}${x[0]}\\text{ converges or diverges?}`,correctAnswer:`\\text{${x[2]}}`,workedSolution:`Use limit comparison with $${x[1]}$. The ratio tends to a positive finite constant, and the benchmark ${x[2]}.`,hint:`Compare leading powers with $${x[1]}$.`,commonMistake:'Using direct comparison in the wrong inequality direction.'})),
@@ -54,7 +54,7 @@ const sequences:BankProblem[]=[
  ].map((x,i)=>({id:`seq-ratio-${i+1}`,topic:'sequences',subtopic:'Ratio test',...meta(i+3),prompt:`\\sum_{n=1}^{\\infty}${x[0]}`,correctAnswer:`\\text{${x[2]}}`,workedSolution:`For absolute values, the ratio limit is $L=${x[1]}$. Therefore the series ${x[2]} by the ratio test${x[1]==='3'||x[1]==='\\infty'?' because L>1':''}.`,hint:'Compute |a_(n+1)/a_n| and simplify before taking the limit.',commonMistake:'Forgetting that L=1 would be inconclusive.'})),
  ...[
   ['\\frac1n','conditionally convergent'],['\\frac1{n^2}','absolutely convergent'],['\\frac{n}{n+1}','divergent'],['\\frac{\\ln n}{n}','conditionally convergent'],['\\frac1{\\sqrt n}','conditionally convergent'],
- ].map((x,i)=>({id:`seq-alt-${i+1}`,topic:'sequences',subtopic:'Alternating series',...meta(i+4),prompt:`\\sum_{n=2}^{\\infty}(-1)^n${x[0]}\\text{ is}`,choices:mc(['\\text{absolutely convergent}','\\text{conditionally convergent}','\\text{divergent}'],x[1]==='absolutely convergent'?0:x[1]==='conditionally convergent'?1:2),correctAnswer:`\\text{${x[1]}}`,workedSolution:`Check that the magnitude tends to zero and decreases eventually, then test the absolute-value series. The result is ${x[1]}.`,hint:'Run the term test, alternating test, then absolute convergence test.',commonMistake:'Declaring absolute convergence after only checking alternating convergence.'})),
+ ].map((x,i)=>({id:`seq-alt-${i+1}`,topic:'sequences',subtopic:'Alternating series',...meta(i+4),prompt:`\\sum_{n=2}^{\\infty}(-1)^n${x[0]}\\text{ is}`,choices:mc(['\\text{absolutely convergent}','\\text{conditionally convergent}','\\text{divergent}']),correctAnswer:`\\text{${x[1]}}`,workedSolution:`Check that the magnitude tends to zero and decreases eventually, then test the absolute-value series. The result is ${x[1]}.`,hint:'Run the term test, alternating test, then absolute convergence test.',commonMistake:'Declaring absolute convergence after only checking alternating convergence.'})),
 ]
 
 const power:BankProblem[]=[
@@ -113,7 +113,7 @@ const probability:BankProblem[]=[
 
 const growth:BankProblem[]=[
  ['\\frac{\\ln n}{n}','0'],['\\frac{n^4}{2^n}','0'],['\\frac{3^n}{n!}','0'],['\\frac{n!}{2^n}','\\infty'],['\\frac{e^x}{x^{100}}','\\infty'],['\\frac{x^5}{x^3+1}','\\infty'],['\\frac{\\ln x}{\\sqrt{x}}','0'],['\\frac{2^n+n^5}{2^n-n^5}','1'],['\\frac{x^4}{x^3}','0\\ (x\\to0)'],['\\frac{1-\\cos x}{x}','0\\ (x\\to0)'],
-].map((x,i)=>({id:`growth-${i+1}`,topic:'growth',subtopic:i<8?'Growth at infinity':'Growth near zero',...meta(i),prompt:`\\text{Evaluate the relevant limit of }${x[0]}.`,choices:mc(['0','1','\\infty','\\text{does not exist}'],x[1].startsWith('0')?0:x[1]==='1'?1:2),correctAnswer:x[1],workedSolution:`Use the hierarchy logarithm ≪ polynomial ≪ exponential ≪ factorial, or compare leading powers near zero. The limit is $${x[1]}$.`,hint:'Identify the dominant growth scale before doing algebra.',commonMistake:'Comparing coefficients instead of growth classes.'}))
+].map((x,i)=>({id:`growth-${i+1}`,topic:'growth',subtopic:i<8?'Growth at infinity':'Growth near zero',...meta(i),prompt:`\\text{Evaluate the relevant limit of }${x[0]}.`,choices:mc(['0','1','\\infty','\\text{does not exist}']),correctAnswer:x[1],workedSolution:`Use the hierarchy logarithm ≪ polynomial ≪ exponential ≪ factorial, or compare leading powers near zero. The limit is $${x[1]}$.`,hint:'Identify the dominant growth scale before doing algebra.',commonMistake:'Comparing coefficients instead of growth classes.'}))
 
 const linear:BankProblem[]=[
  ['\\begin{cases}x+y=5\\\\x-y=1\\end{cases}','(3,2)','Solve by adding the equations, then back-substitute.'],
