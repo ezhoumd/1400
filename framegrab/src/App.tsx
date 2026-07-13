@@ -153,8 +153,8 @@ function App() {
               {(job.status === 'queued' || job.status === 'downloading' || job.status === 'captioning') && <div className="progress-track"><i style={{ width: `${job.status === 'captioning' ? 100 : Math.max(job.status === 'queued' ? 0 : 2, job.progress)}%` }} /></div>}
               <p>{jobStatus(job)}</p>
               {job.status === 'complete' && <div className="result-downloads">
-                <a className="save-button" href={`/api/jobs/${job.id}/file`}>Save MP4 <span>↓</span></a>
-                {job.captionAvailable && <a className="caption-button" href={`/api/jobs/${job.id}/captions`}>Save captions (.SRT) <span>CC</span></a>}
+                <a className="save-button" href={`/api/jobs/${job.id}/file`} download={job.filename || 'video.mp4'}>Save MP4 <span>↓</span></a>
+                {job.captionAvailable && <a className="caption-button" href={`/api/jobs/${job.id}/captions`} download={job.captionFilename || 'captions.srt'}>Save captions (.SRT) <span>CC</span></a>}
               </div>}
             </article>)}</div>
             {allFinished && <button className="another-batch" type="button" onClick={reset}>Prepare another batch</button>}

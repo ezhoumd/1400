@@ -27,6 +27,12 @@ const json = (res, status, body) => {
   res.end(JSON.stringify(body))
 }
 
+function attachmentHeader(filename, fallback) {
+  const safe = filename.replace(/["\\/\r\n]/g, '_')
+  const ascii = safe.replace(/[^\x20-\x7E]/g, '_').slice(0, 180) || fallback
+  return `attachment; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(safe)}`
+}
+
 const publicJob = job => ({
   id: job.id, status: job.status, quality: job.quality, progress: job.progress,
   speed: job.speed, eta: job.eta, title: job.title, captions: job.captions,
@@ -160,14 +166,14 @@ const server = createServer(async (req, res) => {
       if (match[2] === '/captions') {
         if (job.status !== 'complete' || !job.captionFile) return json(res, 404, { error: 'Captions are not available for this video.' })
         const info = await stat(job.captionFile)
-        const filename = (job.captionFilename || 'captions.srt').replace(/["\r\n]/g, '_')
-        res.writeHead(200, { 'Content-Type': 'application/x-subrip; charset=utf-8', 'Content-Length': info.size, 'Content-Disposition': `attachment; filename="${filename}"` })
+        const filename = job.captionFilename || 'captions.srt'
+        res.writeHead(200, { 'Content-Type': 'application/x-subrip; charset=utf-8', 'Content-Length': info.size, 'Content-Disposition': attachmentHeader(filename, 'captions.srt') })
         return createReadStream(job.captionFile).pipe(res)
       }
       if (job.status !== 'complete' || !job.file) return json(res, 409, { error: 'The file is not ready.' })
       const info = await stat(job.file)
-      const filename = (job.filename || 'video.mp4').replace(/["\r\n]/g, '_')
-      res.writeHead(200, { 'Content-Type': 'video/mp4', 'Content-Length': info.size, 'Content-Disposition': `attachment; filename="${filename}"` })
+      const filename = job.filename || 'video.mp4'
+      res.writeHead(200, { 'Content-Type': 'video/mp4', 'Content-Length': info.size, 'Content-Disposition': attachmentHeader(filename, 'video.mp4') })
       return createReadStream(job.file).pipe(res)
     }
     if (url.pathname.startsWith('/api/')) return json(res, 404, { error: 'Not found.' })
