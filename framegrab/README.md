@@ -1,6 +1,6 @@
 # Framegrab
 
-A local web app that saves up to ten YouTube videos per batch for authorized offline viewing. It prepares three videos concurrently, selects the best available stream up to 720p or 1080p, downloads audio, and can prepare matching SRT caption files without making subtitle availability part of the video download.
+A local web app that saves up to ten YouTube videos per batch for authorized offline viewing. It prepares three videos concurrently, selects QuickTime-compatible H.264 video and AAC audio up to 720p or 1080p, and can prepare matching SRT caption files without making subtitle availability part of the video download.
 
 ## Requirements
 
@@ -38,5 +38,6 @@ npm start
 - Framegrab intentionally disables playlist expansion. Add direct video links one per line for batch preparation.
 - Captions download separately as `.srt` files, using creator-provided captions first and automatic captions as a fallback. Keeping subtitles separate prevents a caption conversion failure from breaking the MP4. Put the MP4 and SRT in the same folder; most desktop players let you select the SRT from their subtitle menu.
 - The selected resolution is a maximum; if a video has no 1080p stream, the best lower resolution is used.
+- Framegrab deliberately prefers H.264 (`avc1`) video and AAC (`mp4a`) audio so the resulting MP4 plays correctly in QuickTime. A lower H.264 resolution may be selected when YouTube offers higher resolutions only as VP9 or AV1.
 - Some private, age-restricted, regional, paid, or DRM-protected videos may not be downloadable.
 - Download only content you own or have permission to save, and follow YouTube's terms and applicable law.

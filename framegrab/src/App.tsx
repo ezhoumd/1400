@@ -111,7 +111,7 @@ function App() {
       <div className="hero-copy">
         <p className="eyebrow">OFFLINE VIDEO UTILITY</p>
         <h1>Keep the videos<br />worth <em>replaying.</em></h1>
-        <p className="lede">Save up to ten YouTube videos as crisp MP4s with audio intact. Add matching SRT captions and prepare three videos at once.</p>
+        <p className="lede">Save up to ten YouTube videos as QuickTime-ready H.264 MP4s with AAC audio. Add matching SRT captions and prepare three videos at once.</p>
 
         <form className="download-card" onSubmit={startDownloads}>
           <label htmlFor="video-urls">YouTube video links <span className="label-note">ONE PER LINE · MAX 10</span></label>
@@ -125,8 +125,8 @@ function App() {
           <fieldset disabled={busy}>
             <legend>Video quality</legend>
             <div className="quality-options">
-              <label className={quality === 720 ? 'selected' : ''}><input type="radio" name="quality" value="720" checked={quality === 720} onChange={() => setQuality(720)} /><span><b>720p</b><small>HD · smaller file</small></span><i aria-hidden="true" /></label>
-              <label className={quality === 1080 ? 'selected' : ''}><input type="radio" name="quality" value="1080" checked={quality === 1080} onChange={() => setQuality(1080)} /><span><b>1080p</b><small>Full HD · best detail</small></span><i aria-hidden="true" /></label>
+              <label className={quality === 720 ? 'selected' : ''}><input type="radio" name="quality" value="720" checked={quality === 720} onChange={() => setQuality(720)} /><span><b>720p</b><small>HD · QuickTime H.264</small></span><i aria-hidden="true" /></label>
+              <label className={quality === 1080 ? 'selected' : ''}><input type="radio" name="quality" value="1080" checked={quality === 1080} onChange={() => setQuality(1080)} /><span><b>1080p</b><small>Full HD · QuickTime H.264</small></span><i aria-hidden="true" /></label>
             </div>
           </fieldset>
 

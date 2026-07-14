@@ -15,7 +15,8 @@ test('builds a single-video 1080p download with merged audio', () => {
   assert.ok(args.includes('--no-playlist'))
   assert.ok(args.includes('--merge-output-format'))
   assert.equal(args[args.indexOf('--ffmpeg-location') + 1], '/app/ffmpeg')
-  assert.match(args[args.indexOf('--format') + 1], /bestvideo\[height<=1080\].*bestaudio/)
+  assert.match(args[args.indexOf('--format') + 1], /bestvideo\[height<=1080\]\[vcodec\^=avc1\].*bestaudio\[acodec\^=mp4a\]/)
+  assert.equal(args[args.indexOf('--postprocessor-args') + 1], 'Merger+ffmpeg:-movflags +faststart')
 })
 
 test('builds a separate SRT caption download in the requested language', () => {

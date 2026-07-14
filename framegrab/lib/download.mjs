@@ -15,10 +15,9 @@ export function buildDownloadArgs({ url, quality, outputTemplate, ffmpegLocation
   if (!validateYouTubeUrl(url)) throw new Error('Invalid YouTube URL.')
   if (![720, 1080].includes(quality)) throw new Error('Quality must be 720 or 1080.')
   const format = [
-    `bestvideo[height<=${quality}][ext=mp4]+bestaudio[ext=m4a]`,
-    `bestvideo[height<=${quality}]+bestaudio`,
-    `best[height<=${quality}][ext=mp4]`,
-    `best[height<=${quality}]`,
+    `bestvideo[height<=${quality}][vcodec^=avc1][ext=mp4]+bestaudio[acodec^=mp4a][ext=m4a]`,
+    `bestvideo[height<=${quality}][vcodec^=avc1]+bestaudio[acodec^=mp4a]`,
+    `best[height<=${quality}][vcodec^=avc1][acodec^=mp4a][ext=mp4]`,
   ].join('/')
   return [
     '--no-playlist', '--newline', '--no-warnings', '--progress',
@@ -26,6 +25,7 @@ export function buildDownloadArgs({ url, quality, outputTemplate, ffmpegLocation
     '--print', 'before_dl:meta:%(title)s', '--print', 'after_move:file:%(filepath)s',
     '--merge-output-format', 'mp4',
     ...(ffmpegLocation ? ['--ffmpeg-location', ffmpegLocation] : []),
+    '--postprocessor-args', 'Merger+ffmpeg:-movflags +faststart',
     '--format', format, '--output', outputTemplate, url,
   ]
 }
