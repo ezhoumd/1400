@@ -2,6 +2,24 @@
 
 A local web app that saves up to ten YouTube videos per batch for authorized offline viewing. It prepares three videos concurrently, selects QuickTime-compatible H.264 video and AAC audio up to 720p or 1080p, and can prepare matching SRT caption files without making subtitle availability part of the video download.
 
+## Install the macOS app
+
+Open `dist/Framegrab-1.0.0-arm64.dmg`, drag **Framegrab** into Applications, and launch it normally. The app bundles both yt-dlp and FFmpeg, starts its private download service automatically, and does not require Homebrew, Python, a terminal, or a visible localhost address.
+
+This local build is not notarized with an Apple Developer certificate. If macOS blocks the first launch, Control-click **Framegrab**, choose **Open**, then confirm once.
+
+To rebuild the installer:
+
+```bash
+npm run app:dmg
+```
+
+For desktop-app development:
+
+```bash
+npm run app:dev
+```
+
 ## Requirements
 
 - Node.js 20+

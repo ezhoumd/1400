@@ -1,14 +1,20 @@
 {
   "name": "framegrab-offline-video",
   "version": "1.0.0",
+  "description": "A private macOS utility for preparing authorized YouTube videos for offline viewing.",
+  "author": "Framegrab",
   "private": true,
   "type": "module",
+  "main": "electron/main.mjs",
   "scripts": {
     "dev": "node server.mjs --dev",
     "build": "tsc -b && vite build",
     "start": "node server.mjs",
     "preview": "node server.mjs",
-    "test": "node --test tests/download.test.mjs"
+    "test": "node --test tests/download.test.mjs",
+    "app:dev": "electron electron/main.mjs --dev",
+    "app:pack": "npm run build && electron-builder --mac dir --arm64",
+    "app:dmg": "npm run build && electron-builder --mac dmg --arm64"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^5.0.4",
@@ -23,6 +29,38 @@
     "@types/katex": "^0.16.7",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
+    "electron": "^43.1.0",
+    "electron-builder": "^26.15.3",
     "typescript": "^5.8.3"
+  },
+  "build": {
+    "appId": "com.framegrab.desktop",
+    "productName": "Framegrab",
+    "artifactName": "Framegrab-${version}-${arch}.${ext}",
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**"
+    ],
+    "files": [
+      "dist/**",
+      "electron/**",
+      "lib/**",
+      "server.mjs",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "bin/yt-dlp",
+        "to": "bin/yt-dlp"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "identity": null,
+      "target": [
+        "dir",
+        "dmg"
+      ]
+    }
   }
 }
