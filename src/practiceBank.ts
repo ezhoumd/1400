@@ -1,10 +1,10 @@
 import { additionalProblems } from './additionalProblems'
 
-export type PracticeSource='Penn-style'|'Final-inspired'|'Placement-style'|'Concept drill'
+export type PracticeSource='Exam-style'|'Final-inspired'|'Placement-style'|'Concept drill'
 export type BankChoice={id:string;latex:string}
 export type BankProblem={id:string;topic:string;subtopic:string;difficulty:1|2|3|4|5;sourceTag:PracticeSource;prompt:string;choices?:BankChoice[];correctAnswer:string;workedSolution:string;hint:string;commonMistake:string;estimatedMinutes:number;maxAttemptsBeforeReveal?:number;revealAnswerAfterIncorrect?:boolean;hintLevels?:string[];showSolutionOnCorrect?:boolean;answerRevealMode?:'threshold'|'manual'}
 
-const sources:PracticeSource[]=['Concept drill','Placement-style','Final-inspired','Penn-style']
+const sources:PracticeSource[]=['Concept drill','Placement-style','Final-inspired','Exam-style']
 const meta=(i:number)=>({difficulty:((i%5)+1) as 1|2|3|4|5,sourceTag:sources[i%4],estimatedMinutes:2+(i%5)})
 const mc=(items:string[]):BankChoice[]=>items.map((latex,i)=>({id:String.fromCharCode(97+i),latex}))
 
@@ -95,7 +95,7 @@ const de:BankProblem[]=[
 
 const applications:BankProblem[]=[
  ...[
-  ['y=x,\\ 0\\le x\\le1','x\\text{-axis}','\\pi\\int_0^1x^2dx','\\frac{\\pi}{3}'],['y=\\sqrt{x},\\ 0\\le x\\le4','x\\text{-axis}','\\pi\\int_0^4x\\,dx','8\\pi'],['y=x^2,\\ 0\\le x\\le1','y\\text{-axis}','2\\pi\\int_0^1x^3dx','\\frac{\\pi}{2}'],['y=\\sqrt{x},\\ 0\\le x\\le4','y=3','\\pi\\int_0^4[9-(3-\\sqrt{x})^2]dx','\\frac{56\\pi}{3}'],['y=2-x,\\ 0\\le x\\le2','x\\text{-axis}','\\pi\\int_0^2(2-x)^2dx','\\frac{8\\pi}{3}'],
+  ['y=x,\\ 0\\le x\\le1','x\\text{-axis}','\\pi\\int_0^1x^2dx','\\frac{\\pi}{3}'],['y=\\sqrt{x},\\ 0\\le x\\le4','x\\text{-axis}','\\pi\\int_0^4x\\,dx','8\\pi'],['y=x^2,\\ 0\\le x\\le1','y\\text{-axis}','2\\pi\\int_0^1x^3dx','\\frac{\\pi}{2}'],['y=\\sqrt{x},\\ 0\\le x\\le4','y=3','\\pi\\int_0^4[9-(3-\\sqrt{x})^2]dx','24\\pi'],['y=2-x,\\ 0\\le x\\le2','x\\text{-axis}','\\pi\\int_0^2(2-x)^2dx','\\frac{8\\pi}{3}'],
  ].map((x,i)=>({id:`app-vol-${i+1}`,topic:'applications',subtopic:'Volumes of revolution',...meta(i),prompt:`\\text{Revolve }${x[0]}\\text{ about the }${x[1]}.\\text{ Find the volume.}`,correctAnswer:x[3],workedSolution:`A correct disk/washer/shell setup is $${x[2]}$. Evaluating it gives $${x[3]}$.`,hint:'Sketch a representative slice and measure radii as distances.',commonMistake:'Using a coordinate value instead of distance from the rotation axis.'})),
  ...[
   ['f(x)=x^2\\text{ on }[0,2]','\\frac43'],['f(x)=\\sin x\\text{ on }[0,\\pi]','\\frac2\\pi'],['f(x)=e^x\\text{ on }[0,1]','e-1'],['\\text{A spring has }k=4\\text{ and stretches from }1\\text{ to }3','16'],['\\text{Pump water with weight density }\\rho\\text{ from depths }0\\le y\\le h','\\frac12\\rho h^2'],
@@ -111,9 +111,11 @@ const probability:BankProblem[]=[
  ].map((x,i)=>({id:`prob-calc-${i+1}`,topic:'probability',subtopic:i===4?'Variance':x[1].startsWith('P')?'Continuous probability':'Expectation',...meta(i+1),prompt:`f(x)=${x[0]}.\\quad\\text{Find }${x[1]}.`,correctAnswer:x[2],workedSolution:`Integrate the appropriate quantity over the support: probability uses f, expectation uses xf, and variance uses E[X²]−E[X]². The result is $${x[2]}$.`,hint:'Translate the requested quantity into its defining integral.',commonMistake:'Treating density height as probability without integrating.'})),
 ]
 
+// Each entry is [expression, limit, the limit being taken]. The last two are
+// taken at zero, where the ordering of powers reverses.
 const growth:BankProblem[]=[
- ['\\frac{\\ln n}{n}','0'],['\\frac{n^4}{2^n}','0'],['\\frac{3^n}{n!}','0'],['\\frac{n!}{2^n}','\\infty'],['\\frac{e^x}{x^{100}}','\\infty'],['\\frac{x^5}{x^3+1}','\\infty'],['\\frac{\\ln x}{\\sqrt{x}}','0'],['\\frac{2^n+n^5}{2^n-n^5}','1'],['\\frac{x^4}{x^3}','0\\ (x\\to0)'],['\\frac{1-\\cos x}{x}','0\\ (x\\to0)'],
-].map((x,i)=>({id:`growth-${i+1}`,topic:'growth',subtopic:i<8?'Growth at infinity':'Growth near zero',...meta(i),prompt:`\\text{Evaluate the relevant limit of }${x[0]}.`,choices:mc(['0','1','\\infty','\\text{does not exist}']),correctAnswer:x[1],workedSolution:`Use the hierarchy logarithm ≪ polynomial ≪ exponential ≪ factorial, or compare leading powers near zero. The limit is $${x[1]}$.`,hint:'Identify the dominant growth scale before doing algebra.',commonMistake:'Comparing coefficients instead of growth classes.'}))
+ ['\\frac{\\ln n}{n}','0','n\\to\\infty'],['\\frac{n^4}{2^n}','0','n\\to\\infty'],['\\frac{3^n}{n!}','0','n\\to\\infty'],['\\frac{n!}{2^n}','\\infty','n\\to\\infty'],['\\frac{e^x}{x^{100}}','\\infty','x\\to\\infty'],['\\frac{x^5}{x^3+1}','\\infty','x\\to\\infty'],['\\frac{\\ln x}{\\sqrt{x}}','0','x\\to\\infty'],['\\frac{2^n+n^5}{2^n-n^5}','1','n\\to\\infty'],['\\frac{x^4}{x^3}','0','x\\to0'],['\\frac{1-\\cos x}{x}','0','x\\to0'],
+].map((x,i)=>({id:`growth-${i+1}`,topic:'growth',subtopic:i<8?'Growth at infinity':'Growth near zero',...meta(i),prompt:`\\lim_{${x[2]}}${x[0]}`,choices:mc(['0','1','\\infty','\\text{does not exist}']),correctAnswer:x[1],workedSolution:`Use the hierarchy logarithm ≪ polynomial ≪ exponential ≪ factorial as ${x[2].replace('\\to','→')}, or compare leading powers near zero where that ordering reverses. The limit is $${x[1]}$.`,hint:i<8?'Identify the dominant growth scale before doing algebra.':'Near zero the higher power is the smaller one — expand or cancel rather than using the growth hierarchy.',commonMistake:'Comparing coefficients instead of growth classes, or applying the growth hierarchy at zero where it reverses.'}))
 
 const linear:BankProblem[]=[
  ['\\begin{cases}x+y=5\\\\x-y=1\\end{cases}','(3,2)','Solve by adding the equations, then back-substitute.'],

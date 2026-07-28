@@ -17,7 +17,7 @@ export function DefinitionBox(p:BoxProps){return <ContentBox kind="definition" l
 export function TheoremBox(p:BoxProps){return <ContentBox kind="theorem" label="Theorem" {...p}/>}
 export function ExampleBox(p:BoxProps){return <ContentBox kind="example" label="Quick example" {...p}/>}
 export function CommonMistakeBox(p:BoxProps){return <ContentBox kind="mistake" label="Common mistake" {...p}/>}
-export function PennTipBox(p:BoxProps){return <ContentBox kind="penn-tip" label="Penn final tip" {...p}/>}
+export function ExamTipBox(p:BoxProps){return <ContentBox kind="exam-tip" label="Exam tip" {...p}/>}
 
 export function RecognitionGuide({items}:{items:{cue:string;move:string}[]}){return <section className="recognition-guide"><div className="chapter-kicker">Recognition guide</div><h3>See the cue. Choose the move.</h3><div>{items.map((item,i)=><article key={item.cue}><b>{String(i+1).padStart(2,'0')}</b><div><span>WHEN YOU SEE</span><p>{item.cue}</p></div><div><span>THINK</span><p>{item.move}</p></div></article>)}</div></section>}
 
